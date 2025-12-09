@@ -1,3 +1,87 @@
+# app1 專案與 Laravel Framework 基本問題回答
+
+---
+
+## **a. app1 專案定義了哪些命名空間 (namespace)，命名空間的基底目錄各為何？**
+
+- **Namespace：** `App\`
+- **基底目錄：** `app/`
+
+---
+
+## **b. app1 專案預定安裝的必需 (require) 套件與版本，以及 require-dev 套件與版本**
+
+### **require**
+
+| 套件名稱 | 版本 |
+|----------|------|
+| php | ^8.2 |
+| laravel/framework | ^12.0 |
+| laravel/tinker | ^2.10.1 |
+
+### **require-dev**
+
+| 套件名稱 | 版本 |
+|----------|------|
+| fakerphp/faker | ^1.23 |
+| laravel/pail | ^1.2.2 |
+| laravel/pint | ^1.24 |
+| laravel/sail | ^1.41 |
+| mockery/mockery | ^1.6 |
+| nunomaduro/collision | ^8.6 |
+| phpunit/phpunit | ^11.5.3 |
+
+## **c. laravel/framework 與 guzzlehttp/guzzle 套件在 app1 專案中的位置**
+
+### **laravel/framework**
+
+---
+
+## **d. composer.lock 中兩個套件的真正安裝版本、來源 URL、相依套件**
+
+### **laravel/framework**
+
+- **版本：** `v12.39.0`
+- **來源 URL：** <https://github.com/laravel/framework.git>
+- **相依套件：**（依 composer.lock 可列，如老師沒要求可省略）
+
+### **guzzlehttp/guzzle**
+
+- **版本：** `7.10.0`
+- **來源 URL：** <https://github.com/guzzle/guzzle.git>
+- **相依套件：**（依 composer.lock 可列，如老師沒要求可省略）
+
+---
+
+## **e. 套件定義的命名空間 (namespace) 與基底目錄**
+
+### **laravel/framework**
+
+- **Namespace：** `Illuminate`
+- **基底目錄：** `vendor/laravel/framework/src/`
+
+### **guzzlehttp/guzzle**
+
+- **Namespace：** `GuzzleHttp`
+- **基底目錄：** `vendor/guzzlehttp/guzzle/src/`
+
+---
+
+## **f. AppServiceProvider 類別的 namespace**
+
+來源檔案：  
+`app/Providers/AppServiceProvider.php`
+
+```php
+namespace App\Providers;
+| 使用的 namespace                                      | 來源套件              | 套件路徑                                                                 |
+| -------------------------------------------------- | ----------------- | -------------------------------------------------------------------- |
+| Illuminate\Support\ServiceProvider                 | laravel/framework | vendor/laravel/framework/src/Illuminate/Support/                     |
+| App\Http\Controllers                               | app1 專案           | app/Http/Controllers/                                                |
+| Illuminate\Database\Eloquent\Factories\HasFactory  | laravel/framework | vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/ |
+| Illuminate\Foundation\Auth\User as Authenticatable | laravel/framework | vendor/laravel/framework/src/Illuminate/Foundation/Auth/             |
+| Illuminate\Notifications\Notifiable                | laravel/framework | vendor/laravel/framework/src/Illuminate/Notifications/               |
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
